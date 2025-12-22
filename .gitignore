@@ -1,0 +1,70 @@
+# ============================================================
+# MapeIA - Arquivos ignorados pelo Git
+# ============================================================
+
+# ===================== Arquivos Sensíveis =====================
+# API Key e variáveis de ambiente
+.env
+.env.local
+.env.*.local
+
+# ===================== Arquivos Gerados =======================
+# Output do script de extração
+output_projetos.json
+
+# Output do script de mapeamento
+mapeamento_projetos.csv
+
+# ===================== Dados de Entrada =======================
+# Pasta com arquivos EGP (dados sensíveis/corporativos)
+ArquivosSAS/
+*.egp
+
+# ===================== Python =================================
+# Ambiente virtual
+venv/
+env/
+.venv/
+ENV/
+
+# Cache do Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+
+# Distribuição / packaging
+dist/
+build/
+*.egg-info/
+*.egg
+
+# ===================== IDE ====================================
+# VS Code
+.vscode/
+*.code-workspace
+
+# PyCharm
+.idea/
+*.iml
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# ===================== Sistema ================================
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# ===================== Logs ===================================
+*.log
+logs/
+

@@ -42,6 +42,7 @@ O **MapeIA** é uma solução que automatiza o mapeamento de projetos SAS Enterp
 
 ```
 📁 MapeIA/
+├── 📄 main.py               # Menu/entrada principal (extrair e mapear)
 ├── 📄 extraisas.py           # Script de extração de arquivos EGP
 ├── 📄 mapeia.py              # Script de análise com IA
 ├── 📄 output_projetos.json   # JSON intermediário (gerado)
@@ -86,15 +87,29 @@ OPENAI_API_KEY=sk-sua-chave-aqui
 
 Coloque seus arquivos `.egp` na pasta `ArquivosSAS/`
 
-### 4. Executar Extração
+### 4. Executar (recomendado): via `main.py`
+
+```bash
+python main.py
+```
+
+Você verá um menu:
+
+- `1` - Extrair dependências de projetos SAS (gera/atualiza `output_projetos.json`)
+- `2` - Mapa de dependências de projetos SAS (gera `mapeamento_projetos.csv` a partir do JSON)
+- `3` - Sair
+
+> Dica: normalmente a ordem é `1` (extrair) e depois `2` (mapear).
+
+### 5. (Opcional) Executar scripts separadamente
+
+Se preferir rodar cada etapa direto:
 
 ```bash
 python extraisas.py
 ```
 
 **Output:** `output_projetos.json`
-
-### 5. Executar Análise com IA
 
 ```bash
 python mapeia.py

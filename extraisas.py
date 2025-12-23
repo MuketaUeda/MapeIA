@@ -3,6 +3,7 @@ import os
 import re
 import json
 from datetime import datetime
+from tqdm import tqdm
 
 def carregar_cache(caminho_json: str) -> dict:
     """Carrega o JSON existente para verificar o que já foi processado"""
@@ -50,7 +51,7 @@ def processar_arquivos_egp(diretorio_origem: str, caminho_saida: str = "output_p
     atualizados = 0
     mantidos = 0
 
-    for egp_file in arquivos_egp:
+    for egp_file in tqdm(arquivos_egp, desc="Processando EGPs", unit="arquivo"):
         caminho_completo = os.path.join(diretorio_origem, egp_file)
         data_mod_atual = obter_data_modificacao(caminho_completo)
         
@@ -138,11 +139,3 @@ def salvar_json(dados: dict, caminho_saida: str):
     with open(caminho_saida, 'w', encoding='utf-8') as f:
         json.dump(dados, f, ensure_ascii=False, indent=2)
     print(f"\n💾 JSON salvo em: {caminho_saida}")
-
-
-if __name__ == "__main__":
-    DIRETORIO_EGP = "./ArquivosSAS"
-    ARQUIVO_SAIDA = "output_projetos.json"
-    
-    dados = processar_arquivos_egp(DIRETORIO_EGP, ARQUIVO_SAIDA)
-    salvar_json(dados, ARQUIVO_SAIDA)

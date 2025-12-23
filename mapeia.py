@@ -4,27 +4,19 @@ import os
 import time
 from dotenv import load_dotenv
 from openai import OpenAI
+from tqdm import tqdm
 
-# Carrega variáveis do arquivo .env
 load_dotenv()
 
-# ============================================================
-# CONFIGURAÇÃO
-# ============================================================
+#Configurações
 API_KEY = os.getenv("OPENAI_API_KEY")
 MODELO = "gpt-4o-mini"
-ARQUIVO_JSON = "output_projetos.json"
-ARQUIVO_CSV = "mapeamento_projetos.csv"
-BATCH_SIZE = 5  # Quantidade de scripts por chamada à API
+BATCH_SIZE = 5
 
-# ============================================================
-# CLIENTE DA API
-# ============================================================
+#Cliente da API
 client = OpenAI(api_key=API_KEY)
 
-# ============================================================
-# PROMPT PARA A IA (BATCH)
-# ============================================================
+#Prompt para a IA (Batch)
 PROMPT_SISTEMA = """Você é um especialista em SAS e SQL. 
 Você receberá MÚLTIPLOS scripts SAS/SQL para analisar de uma vez.
 
@@ -137,7 +129,6 @@ def analisar_batch(scripts_batch: list, tentativas: int = 3) -> list:
 def calcular_dependencias(resultados: list) -> list:
     """Cruza tabelas criadas x utilizadas para achar dependências entre scripts"""
     
-    # Mapa: tabela (normalizada) → script que criou
     criadores = {}
     for r in resultados:
         for tabela in r.get('Tabelas Saida', []):
@@ -243,7 +234,12 @@ def processar_projetos(arquivo_json: str, arquivo_csv: str):
     print("=" * 60)
     
     # Processa em batches
-    for i in range(0, total_scripts, BATCH_SIZE):
+    for i in tqdm(
+        range(0, total_scripts, BATCH_SIZE),
+        total=total_batches,
+        desc="Processando batches (OpenAI)",
+        unit="batch"
+    ):
         batch_num = (i // BATCH_SIZE) + 1
         batch = todos_scripts[i:i + BATCH_SIZE]
         
@@ -337,14 +333,3 @@ def processar_projetos(arquivo_json: str, arquivo_csv: str):
     print(f"   📦 Batches processados: {total_batches}")
     
     return resultados
-
-
-if __name__ == "__main__":
-    if not API_KEY:
-        print("❌ ERRO: API key não encontrada!")
-        print("   Crie um arquivo .env na pasta do projeto com:")
-        print("   OPENAI_API_KEY=sk-sua-chave-aqui")
-        print("")
-        print("   Você pode obter uma key em: https://platform.openai.com/api-keys")
-    else:
-        processar_projetos(ARQUIVO_JSON, ARQUIVO_CSV)
